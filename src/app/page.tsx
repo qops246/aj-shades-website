@@ -3,6 +3,7 @@ import Hero from '@/components/sections/Hero';
 import Services from '@/components/sections/Services';
 import Gallery from '@/components/sections/Gallery';
 import About from '@/components/sections/About';
+import Reviews from '@/components/sections/Reviews';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/shared/Footer';
 import QuoteModal from '@/components/shared/QuoteModal';
@@ -17,6 +18,7 @@ export default function Home() {
       <Services />
       <Gallery />
       <About />
+      <Reviews />
       <Contact />
       <Footer />
       <QuoteModal />
