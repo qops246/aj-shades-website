@@ -65,7 +65,15 @@ export default function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Contact Us</h4>
             <ul className="space-y-2.5 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              <li>(909) 123-4567</li>
+              <li>
+                <a
+                  href="tel:+19092822994"
+                  className="hover:text-white"
+                  style={{ transition: 'color 150ms' }}
+                >
+                  (909) 282-2994
+                </a>
+              </li>
               <li>hello@ajshades.com</li>
               <li>California</li>
             </ul>
