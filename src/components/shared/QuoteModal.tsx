@@ -1,17 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import HousecallProLeadForm from './HousecallProLeadForm';
 
 type ModalMode = 'quote' | 'contact';
-
-const SERVICE_OPTIONS = [
-  'Motorized Screens',
-  'Retractable Awnings',
-  'Patio Covers',
-  'Automation',
-  'Other / Not Sure',
-];
 
 const MODAL_CONFIG = {
   quote: {
@@ -135,34 +129,51 @@ export default function QuoteModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] as const }}
-            className="relative w-full max-w-lg rounded-2xl overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label={config.title}
+            className="relative w-full max-w-lg rounded-2xl overflow-hidden flex flex-col"
             style={{
               backgroundColor: 'white',
               boxShadow: '0 25px 60px -12px rgba(0,0,0,0.35)',
+              maxHeight: '90vh',
             }}
           >
             {/* Header band */}
             <div
-              className="px-6 py-5 sm:px-8 sm:py-6"
+              className="shrink-0 px-6 py-5 sm:px-8 sm:py-6"
               style={{ backgroundColor: '#1e3a5f' }}
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3
-                    className="text-lg sm:text-xl font-bold text-white"
-                    style={{
-                      fontFamily: 'var(--font-merriweather), Georgia, serif',
-                    }}
-                  >
-                    {config.title}
-                  </h3>
-                  <p
-                    className="text-xs sm:text-sm mt-1"
-                    style={{ color: 'rgba(255,255,255,0.7)' }}
-                  >
-                    {config.subtitle}
-                  </p>
-                </div>
+              <div className="flex items-center justify-between gap-4">
+                {mode === 'quote' ? (
+                  /* Quote: brand logo only — the Housecall Pro form supplies the
+                     "Get a Free Quote" title + description, so we don't duplicate it. */
+                  <Image
+                    src="/assets/logos/LOGOS_logo_horizontal.png"
+                    alt="AJ Shades"
+                    width={780}
+                    height={289}
+                    className="h-9 sm:h-10 w-auto"
+                    priority
+                  />
+                ) : (
+                  <div>
+                    <h3
+                      className="text-lg sm:text-xl font-bold text-white"
+                      style={{
+                        fontFamily: 'var(--font-merriweather), Georgia, serif',
+                      }}
+                    >
+                      {config.title}
+                    </h3>
+                    <p
+                      className="text-xs sm:text-sm mt-1"
+                      style={{ color: 'rgba(255,255,255,0.7)' }}
+                    >
+                      {config.subtitle}
+                    </p>
+                  </div>
+                )}
                 <button
                   onClick={close}
                   className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-white/70 hover:text-white"
@@ -197,9 +208,18 @@ export default function QuoteModal() {
               </div>
             </div>
 
-            {/* Form body */}
-            <div className="px-6 py-6 sm:px-8 sm:py-7 max-h-[70vh] overflow-y-auto">
-              {!submitted ? (
+            {/* Body — scrolls vertically; header stays fixed. Card is capped at 90vh. */}
+            <div
+              className={`flex-1 overflow-y-auto overflow-x-hidden ${
+                mode === 'quote'
+                  ? 'px-4 py-4 sm:px-5 sm:py-5'
+                  : 'px-6 py-6 sm:px-8 sm:py-7'
+              }`}
+            >
+              {mode === 'quote' ? (
+                /* Official Housecall Pro Lead Capture embed */
+                <HousecallProLeadForm />
+              ) : !submitted ? (
                 <form
                   ref={formRef}
                   onSubmit={handleSubmit}
@@ -208,248 +228,95 @@ export default function QuoteModal() {
                   {/* Hidden field to identify form mode */}
                   <input type="hidden" name="formType" value={mode} />
 
-                  {mode === 'quote' ? (
-                    <>
-                      {/* QUOTE MODE FIELDS */}
-                      <div>
-                        <label
-                          htmlFor="quote-name"
-                          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                          style={{ color: '#1e3a5f' }}
-                        >
-                          Full Name *
-                        </label>
-                        <input
-                          id="quote-name"
-                          name="name"
-                          type="text"
-                          required
-                          placeholder="John Smith"
-                          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                          style={inputStyle}
-                          onFocus={focusInput}
-                          onBlur={blurInput}
-                        />
-                      </div>
+                  {/* CONTACT MODE FIELDS */}
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+                      style={{ color: '#1e3a5f' }}
+                    >
+                      Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
+                      style={inputStyle}
+                      onFocus={focusInput}
+                      onBlur={blurInput}
+                    />
+                  </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="quote-phone"
-                            className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                            style={{ color: '#1e3a5f' }}
-                          >
-                            Phone *
-                          </label>
-                          <input
-                            id="quote-phone"
-                            name="phone"
-                            type="tel"
-                            required
-                            placeholder="(555) 123-4567"
-                            className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                            style={inputStyle}
-                            onFocus={focusInput}
-                            onBlur={blurInput}
-                          />
-                        </div>
-                        <div>
-                          <label
-                            htmlFor="quote-email"
-                            className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                            style={{ color: '#1e3a5f' }}
-                          >
-                            Email *
-                          </label>
-                          <input
-                            id="quote-email"
-                            name="email"
-                            type="email"
-                            required
-                            placeholder="john@example.com"
-                            className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                            style={inputStyle}
-                            onFocus={focusInput}
-                            onBlur={blurInput}
-                          />
-                        </div>
-                      </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+                      style={{ color: '#1e3a5f' }}
+                    >
+                      Email *
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                      className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
+                      style={inputStyle}
+                      onFocus={focusInput}
+                      onBlur={blurInput}
+                    />
+                  </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="quote-project"
-                            className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                            style={{ color: '#1e3a5f' }}
-                          >
-                            Project Type
-                          </label>
-                          <div className="relative">
-                            <select
-                              id="quote-project"
-                              name="projectType"
-                              className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none appearance-none bg-white pr-10"
-                              style={inputStyle}
-                              onFocus={focusInput}
-                              onBlur={blurInput}
-                            >
-                              <option value="">Select a service...</option>
-                              {SERVICE_OPTIONS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                  {opt}
-                                </option>
-                              ))}
-                            </select>
-                            <svg
-                              className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-                              style={{ color: '#94a3b8' }}
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                              strokeWidth={2}
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                              />
-                            </svg>
-                          </div>
-                        </div>
-                        <div>
-                          <label
-                            htmlFor="quote-city"
-                            className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                            style={{ color: '#1e3a5f' }}
-                          >
-                            City
-                          </label>
-                          <input
-                            id="quote-city"
-                            name="city"
-                            type="text"
-                            placeholder="e.g. Irvine, CA"
-                            className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                            style={inputStyle}
-                            onFocus={focusInput}
-                            onBlur={blurInput}
-                          />
-                        </div>
-                      </div>
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+                      style={{ color: '#1e3a5f' }}
+                    >
+                      Phone
+                      <span
+                        className="ml-1.5 text-[10px] font-normal normal-case tracking-normal"
+                        style={{ color: '#94a3b8' }}
+                      >
+                        (optional)
+                      </span>
+                    </label>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="(555) 123-4567"
+                      className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
+                      style={inputStyle}
+                      onFocus={focusInput}
+                      onBlur={blurInput}
+                    />
+                  </div>
 
-                      <div>
-                        <label
-                          htmlFor="quote-message"
-                          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                          style={{ color: '#1e3a5f' }}
-                        >
-                          Message
-                        </label>
-                        <textarea
-                          id="quote-message"
-                          name="message"
-                          rows={3}
-                          placeholder="Tell us about your project..."
-                          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none resize-none"
-                          style={inputStyle}
-                          onFocus={focusInput}
-                          onBlur={blurInput}
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      {/* CONTACT MODE FIELDS */}
-                      <div>
-                        <label
-                          htmlFor="contact-name"
-                          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                          style={{ color: '#1e3a5f' }}
-                        >
-                          Name *
-                        </label>
-                        <input
-                          id="contact-name"
-                          name="name"
-                          type="text"
-                          required
-                          placeholder="Your name"
-                          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                          style={inputStyle}
-                          onFocus={focusInput}
-                          onBlur={blurInput}
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="contact-email"
-                          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                          style={{ color: '#1e3a5f' }}
-                        >
-                          Email *
-                        </label>
-                        <input
-                          id="contact-email"
-                          name="email"
-                          type="email"
-                          required
-                          placeholder="you@example.com"
-                          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                          style={inputStyle}
-                          onFocus={focusInput}
-                          onBlur={blurInput}
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="contact-phone"
-                          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                          style={{ color: '#1e3a5f' }}
-                        >
-                          Phone
-                          <span
-                            className="ml-1.5 text-[10px] font-normal normal-case tracking-normal"
-                            style={{ color: '#94a3b8' }}
-                          >
-                            (optional)
-                          </span>
-                        </label>
-                        <input
-                          id="contact-phone"
-                          name="phone"
-                          type="tel"
-                          placeholder="(555) 123-4567"
-                          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none"
-                          style={inputStyle}
-                          onFocus={focusInput}
-                          onBlur={blurInput}
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="contact-message"
-                          className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-                          style={{ color: '#1e3a5f' }}
-                        >
-                          Message *
-                        </label>
-                        <textarea
-                          id="contact-message"
-                          name="message"
-                          rows={4}
-                          required
-                          placeholder="How can we help?"
-                          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none resize-none"
-                          style={inputStyle}
-                          onFocus={focusInput}
-                          onBlur={blurInput}
-                        />
-                      </div>
-                    </>
-                  )}
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
+                      style={{ color: '#1e3a5f' }}
+                    >
+                      Message *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows={4}
+                      required
+                      placeholder="How can we help?"
+                      className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none resize-none"
+                      style={inputStyle}
+                      onFocus={focusInput}
+                      onBlur={blurInput}
+                    />
+                  </div>
 
                   {/* Submit */}
                   <button
