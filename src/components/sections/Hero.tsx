@@ -59,17 +59,25 @@ export default function Hero() {
             {/* Headline */}
             <div className="hero-slide-left" style={{ animationDelay: '0.55s' }}>
               <h1
-                className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold leading-[1.1] tracking-tight"
+                className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold leading-[1.1] tracking-tight text-balance"
                 style={{
                   fontFamily: 'var(--font-merriweather), Georgia, serif',
                   color: '#0f1a2f',
                 }}
               >
-                Premium Shades.
-                <br />
-                <span style={{ color: '#0f1a2f' }}>Built to Last.</span>
+                Motorized Retractable Awnings &amp; Power Screens for Southern
+                California Homes
               </h1>
             </div>
+
+            {/* Sub-headline */}
+            <p
+              className="text-base sm:text-lg leading-relaxed max-w-xl hero-fade-up"
+              style={{ color: '#4a5568', animationDelay: '0.7s' }}
+            >
+              Veteran-owned, family-run, built to do it once and do it right.
+              Free in-home estimates from a licensed California contractor.
+            </p>
 
             {/* Value props row */}
             <div

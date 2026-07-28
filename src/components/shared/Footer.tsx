@@ -74,7 +74,15 @@ export default function Footer() {
                   (909) 282-2994
                 </a>
               </li>
-              <li>hello@ajshades.com</li>
+              <li>
+                <a
+                  href="mailto:customerservice@ajconstructionsolutions.com"
+                  className="hover:text-white"
+                  style={{ transition: 'color 150ms' }}
+                >
+                  customerservice@ajconstructionsolutions.com
+                </a>
+              </li>
               <li>California</li>
             </ul>
           </div>

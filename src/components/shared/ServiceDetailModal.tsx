@@ -130,8 +130,8 @@ export default function ServiceDetailModal() {
                 }}
               />
 
-              {/* Video badge — subtle overlay on image */}
-              {svc.videoUrl ? (
+              {/* Video badge — subtle overlay on image (shown only when a video is available) */}
+              {svc.videoUrl && (
                 <a
                   href={svc.videoUrl}
                   target="_blank"
@@ -154,19 +154,6 @@ export default function ServiceDetailModal() {
                   </svg>
                   Watch Video
                 </a>
-              ) : (
-                <span
-                  className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white/70 text-[10px] font-medium uppercase tracking-wider"
-                  style={{
-                    backgroundColor: 'rgba(0,0,0,0.35)',
-                    backdropFilter: 'blur(6px)',
-                  }}
-                >
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                  Video coming soon
-                </span>
               )}
 
               {/* Title overlay on image */}
