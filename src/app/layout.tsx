@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ajshadesusa.com"),
   title: "AJ Shades | Premium Outdoor Patio Covers & Shades",
   description:
     "Premium patio covers, motorized screens, retractable awnings, and outdoor shades. Designed for the way you live outside. Veteran-owned, 15+ years of experience.",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ajshades.com",
+    url: "https://ajshadesusa.com",
     title: "AJ Shades | Premium Outdoor Patio Covers & Shades",
     description:
       "Premium patio covers, motorized screens, retractable awnings, and outdoor shades.",
